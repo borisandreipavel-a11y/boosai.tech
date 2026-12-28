@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hexthrow — a VR card game where you throw your cards</title>
+<meta name="description" content="Throw your cards for real. A tavern card battler for Meta Quest where how you throw a card changes what it does.">
+<link rel="canonical" href="https://boosai.tech/hexthrow/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hexthrow — a VR card game where you throw your cards">
+<meta property="og:description" content="A tavern card battler for Meta Quest where how you throw a card changes what it does.">
+<meta property="og:url" content="https://boosai.tech/hexthrow/">
+<meta property="og:image" content="https://boosai.tech/hexthrow/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#160d26">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/LilitaOne-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* The typefaces are the game's own; the panels follow the ones on its table. */
+@font-face{font-family:"Lilita One";src:url(fonts/LilitaOne-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
+*{box-sizing:border-box}
+html{color-scheme:dark}
+body{margin:0;background:#160d26;color:#e6dcef;font:600 1.3rem/1.5 "Barlow Condensed","Arial Narrow",sans-serif;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+.hero{width:100%;height:clamp(250px,30vw,560px);object-fit:cover;object-position:50% 50%}
+.wrap{max-width:66rem;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Lilita One","Arial Black",sans-serif;font-weight:400;color:#ffd36b;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5.4vw,3.5rem)}
+h2{font-size:clamp(1.7rem,3.8vw,2.4rem)}
+h3{font-size:1.5rem}
+p{margin:0}
+.intro{padding:2.5rem 0 3.5rem;max-width:42rem}
+.intro p{margin-top:1rem}
+.status{color:#fff}
+section{padding-bottom:4rem}
+.lead{max-width:40rem;margin:.6rem 0 1.6rem}
+
+/* The three throws, each with the green line the game draws while you aim. */
+.throws{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.throw{background:#0f0a2b;border:2px solid #b98a37;border-radius:8px;padding:1.2rem 1.3rem 1.4rem}
+.throw svg{display:block;width:100%;height:auto;margin-bottom:.8rem}
+.throw p{margin-top:.35rem}
+.table{stroke:#8a5a34;stroke-width:4;stroke-linecap:round}
+.path{fill:none;stroke:#4df07a;stroke-width:3;stroke-linecap:round}
+.card{fill:#3b2470;stroke:#e3b457;stroke-width:2.5}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.2rem}
+figure{margin:0}
+figure.wide{grid-column:1/-1}
+figure img{width:100%;height:auto;border-radius:8px}
+figcaption{margin-top:.5rem}
+
+.inside{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 3rem}
+.inside ul{margin:.8rem 0 0;padding-left:1.1rem}
+.inside li{margin:.3rem 0}
+.inside li::marker{color:#b98a37}
+.inside p{margin-top:.8rem}
+a{color:#ffd36b;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid #ffd36b;outline-offset:4px}
+footer p+p{margin-top:.5rem}
+footer{border-top:1px solid #45305f;padding:1.5rem 0 2.5rem}
+@media (max-width:760px){
+  .throws,.shots,.inside{grid-template-columns:1fr}
+  .throw svg{max-width:260px}
+}
+</style>
+</head>
+<body>
+<img class="hero" src="hero.webp" width="2400" height="720" alt="Hexthrow: the hooded keeper of the tavern, with glowing cards flying past on both sides.">
+
+<main class="wrap">
+<div class="intro">
+  <h1>Draw a card. Throw it for real.</h1>
+  <p>Hexthrow is a VR card battler set in a magical tavern. Your hand decides more than which card you play: how you throw it changes what it does.</p>
+  <p class="status">In the works for Meta Quest. Not in the store yet.</p>
+</div>
+
+<section>
+  <h2>Three ways to throw a creature</h2>
+  <p class="lead">Spells have a best throw too. A well-tossed Fireball burns more than its target.</p>
+  <div class="throws">
+    <div class="throw">
+      <svg viewBox="0 0 240 110" aria-hidden="true"><path class="table" d="M10 100H230"/><path class="path" d="M44 70Q130 62 200 90"/><rect class="card" x="18" y="52" width="24" height="34" rx="3" transform="rotate(80 30 69)"/></svg>
+      <h3>Flat</h3>
+      <p>Straight at the table. The creature attacks right away.</p>
+    </div>
+    <div class="throw">
+      <svg viewBox="0 0 240 110" aria-hidden="true"><path class="table" d="M10 100H230"/><path class="path" d="M42 62C80 -8 172 -12 200 90"/><rect class="card" x="18" y="58" width="24" height="34" rx="3" transform="rotate(28 30 75)"/></svg>
+      <h3>High lob</h3>
+      <p>Up in an arc. It lands with a slam that hurts the creature across.</p>
+    </div>
+    <div class="throw">
+      <svg viewBox="0 0 240 110" aria-hidden="true"><path class="table" d="M10 100H230"/><path class="path" d="M60 62Q135 40 200 90"/><path class="path" d="M12 74A24 24 0 0 1 48 46M52 66A24 24 0 0 1 20 88"/><rect class="card" x="22" y="53" width="20" height="28" rx="3" transform="rotate(45 32 67)"/></svg>
+      <h3>Spin</h3>
+      <p>Flick your wrist like a frisbee. The creature arrives with a shield.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="shots">
+    <figure class="wide"><img src="match.webp" width="1600" height="900" loading="lazy" alt="A match on the tavern table. A green arc shows where the card Meteor will land, and a sign reads: A high lob here slams Boulder for 4."><figcaption>Look at a target to aim, and the game helps your throw get there.</figcaption></figure>
+    <figure><img src="slam.webp" width="1600" height="900" loading="lazy" alt="Meteor lands on the table and slams the creature across from it for 4 damage."><figcaption>Meteor slams harder than any other creature.</figcaption></figure>
+    <figure><img src="deck.webp" width="1600" height="900" loading="lazy" alt="All 24 cards on curved wooden shelves, with the number of copies in the deck under each."><figcaption>Build your deck from the shelves of the tavern.</figcaption></figure>
+  </div>
+</section>
+
+<section class="inside">
+  <div>
+    <h2>What’s inside</h2>
+    <ul>
+      <li>24 cards: 16 creatures and 8 spells</li>
+      <li>6 opponents, each with a deck of its own</li>
+      <li>3 difficulty levels</li>
+      <li>New cards to win, and 3 decks to build your own way</li>
+      <li>A short tutorial that teaches every throw</li>
+      <li>A table you can move, resize and set to your height</li>
+    </ul>
+  </div>
+  <div>
+    <h2>What you need</h2>
+    <p>A Quest 3, Quest 3S or Quest Pro, and its Touch controllers.</p>
+    <p>Hexthrow is a single-player game. It needs no internet connection and has no ads.</p>
+  </div>
+</section>
+
+<footer><p>Made by the author of <a href="/">boos</a>, an operating system where a model makes the apps.</p><p><a href="privacy/">Privacy policy</a></p></footer>
+</main>
+</body>
+</html>
