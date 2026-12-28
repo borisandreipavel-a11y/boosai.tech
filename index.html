@@ -3,78 +3,79 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>boos — an operating system where a model makes the apps</title>
-<meta name="description" content="You do not install apps. You ask for one, and a model writes it. boos is a kernel written from nothing in Rust, for x86-64 PCs.">
+<title>boosai — boos and Hexthrow</title>
+<meta name="description" content="Two projects: boos, an operating system where a model makes the apps, and Hexthrow, a VR card game where you throw your cards.">
 <link rel="canonical" href="https://boosai.tech/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="boos — an operating system where a model makes the apps">
-<meta property="og:description" content="A kernel written from nothing in Rust. Apps are scripts a model writes, run locked in a box.">
+<meta property="og:title" content="boosai — boos and Hexthrow">
+<meta property="og:description" content="An operating system where a model makes the apps, and a VR card game where you throw your cards.">
 <meta property="og:url" content="https://boosai.tech/">
-<meta name="theme-color" content="#00285a">
+<meta property="og:image" content="https://boosai.tech/front/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1a0f22">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 11'><rect width='9' height='11' fill='%2300285a'/><g fill='%23ff9600'><rect x='2' y='2' width='1' height='1'/><rect x='2' y='3' width='1' height='1'/><rect x='2' y='4' width='1' height='1'/><rect x='4' y='4' width='2' height='1'/><rect x='2' y='5' width='2' height='1'/><rect x='6' y='5' width='1' height='1'/><rect x='2' y='6' width='1' height='1'/><rect x='6' y='6' width='1' height='1'/><rect x='2' y='7' width='1' height='1'/><rect x='6' y='7' width='1' height='1'/><rect x='2' y='8' width='4' height='1'/></g></svg>">
+<script>
+// What was on this page about boos is at /boos/ now. Old links to its parts go there.
+if (/^#(download|roadmap|today)$/.test(location.hash)) location.replace('/boos/' + location.hash);
+</script>
 <style>
-/* The colours are the kernel's own: the screen's dark blue is 0,40,90, the
-   frames are 255,150,0, the panel inside is 240,240,240, the chat box inside
-   is 232,236,244 and its kernel rows are 0,60,140 — all from src/screen.rs
-   and src/chat.rs. */
+/* The two projects are cards on a table in the Hexthrow tavern, in the
+   game's own typefaces. */
+@font-face{font-family:"Lilita One";src:url(/hexthrow/fonts/LilitaOne-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(/hexthrow/fonts/BarlowCondensed-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:#001a38;color:#dfe8f4;font:15px/1.7 ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;-webkit-text-size-adjust:100%}
-.wrap{max-width:46rem;margin:0 auto;padding:4rem 16px 3rem}
-header{margin-bottom:2.2rem}
-.wordmark{display:block;width:min(300px,68%);height:auto;color:#fff;margin:0 0 1.5rem}
-.tag{font-size:clamp(1.1rem,3.6vw,1.35rem);line-height:1.45;color:#fff;margin:0 0 .6rem;font-weight:700}
-.sub{color:#9db3cf;margin:0 0 1.6rem}
-.buttons{display:flex;flex-wrap:wrap;gap:.7rem}
-.btn{display:inline-block;padding:.6rem 1.1rem;border:1px solid #ff9600;text-decoration:none;font-weight:700}
-.btn.main{background:#ff9600;color:#001a38}
-.btn.main:hover{background:#ffb75e;color:#001a38}
-a{color:#ff9600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{color:#ffb75e}
-h2{color:#ff9600;font-size:1rem;letter-spacing:.1em;font-weight:700;margin:3rem 0 1rem}
-h2::before{content:"## ";color:#51719a}
-p{margin:0 0 1rem}
-strong{color:#fff}
-pre{background:#00223f;border:1px solid #14406f;padding:.9rem 1rem;overflow-x:auto;font-size:.86em;line-height:1.55;margin:1rem 0}
-code{font-family:inherit}
-/* The screen, drawn with CSS instead of a framebuffer. */
-.screenfig{margin:0}
-.mock{background:#00285a;aspect-ratio:1280/800;border:1px solid #2a568d;border-radius:4px;position:relative;container-type:inline-size;overflow:hidden}
-.mock div{font-size:12px;font-size:max(7.5px,1.75cqi);line-height:1.5}
-.sentence{position:absolute;left:3.2%;top:5%;color:#fff;white-space:nowrap}
-.panel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#f0f0f0;border:max(2px,.24em) solid #ff9600;color:#000;padding:.5em 1em;white-space:nowrap}
-.chat{position:absolute;left:3.2%;right:3.2%;bottom:5%;background:#e8ecf4;border:max(2px,.24em) solid #ff9600;padding:.5em .65em;display:flex;flex-direction:column;gap:.3em}
-.chat div{white-space:nowrap;overflow:hidden}
-.k{color:#003c8c}
-.p{color:#000}
-.typing{background:#fff;color:#000;padding:.1em .35em;align-self:stretch}
-footer{margin-top:3rem;border-top:1px solid #14406f;padding-top:1.4rem;color:#9db3cf;font-size:.9rem}
+html{color-scheme:dark;background:#1a0f22}
+body{margin:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip;color:#f6e9d2;font:600 1.375rem/1.35 "Barlow Condensed","Arial Narrow",sans-serif;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(/front/tavern.webp) 50% 40%/cover}
+h1,h2,p{margin:0}
+header{text-align:center;padding:clamp(1.6rem,4.5vh,3rem) 20px 0}
+.brand{display:block;width:clamp(180px,17vw,230px);height:auto;margin:0 auto .8rem}
+header p{font-size:1.7rem}
 
-/* Chat exchanges, in the kernel's chat-box colours. */
-.talk{display:grid;gap:.8rem}
-.ex{background:#e8ecf4;border:2px solid #ff9600;padding:.6rem .8rem;color:#000}
-.ex .you{color:#000;font-weight:700}
-.ex .you::before{content:"You: ";font-weight:400;color:#003c8c}
-.ex .did{color:#003c8c;font-size:.9rem;margin-top:.2rem}
-/* Now, next, later. */
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.8rem}
-.col{border-top:3px solid #40668c;padding-top:.5rem}
-.col.now{border-color:#ff9600}
-.col h3{margin:0 0 .4rem;color:#ffad3e;font-size:.95rem;letter-spacing:.08em}
-.col ul{list-style:none;padding:0;margin:0}
-.col li{margin:0 0 .4rem;font-size:.9rem}
-/* The other project on this site. */
-.also{color:#9db3cf;margin:1.2rem 0 0;font-size:.9rem}
-.game img{display:block;width:100%;height:auto;border:2px solid #ff9600;margin:0 0 1rem}
+.table{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:3rem clamp(3rem,6vw,5.5rem);padding:2.8rem 24px 2.4rem;perspective:1400px}
+.card{--frame:#d9a441;position:relative;display:flex;flex-direction:column;width:min(25rem,84vw);height:clamp(33rem,68vh,38rem);padding:1rem;border:5px solid var(--frame);border-radius:22px;color:#fff;text-align:center;text-decoration:none;
+  box-shadow:0 26px 50px #000a;rotate:var(--lean);transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:rotate .25s,translate .25s,transform .12s,border-color .25s,box-shadow .25s;animation:throw .75s cubic-bezier(.16,.8,.3,1) backwards}
+.card.boos{--lean:-3deg;background:#0a3a78}
+.card.hexthrow{--lean:3deg;background:#3a2170;animation-delay:.18s}
+.card:hover,.card:focus-visible{rotate:0deg;translate:0 -10px;border-color:#4df07a;box-shadow:0 34px 60px #000c,0 0 34px #4df07a80;outline:0}
+.stage{position:absolute;z-index:1;left:-1.2rem;top:-1.3rem;background:#ff9600;color:#1a0f22;font:1.3rem/1.2 "Lilita One",sans-serif;padding:.5rem 1rem;border:3px solid #ffe0a0;border-radius:12px}
+.art{display:flex;flex-direction:column;flex:none;aspect-ratio:1.42;border:3px solid var(--frame);border-radius:12px;overflow:hidden}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
+/* The screen of boos: its blue, its letters and its chat box. */
+.screen{container-type:inline-size;background:#00285a;justify-content:space-between;padding:0 .7rem .7rem;font:.85rem/1.55 ui-monospace,"Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;text-align:left}
+.name{display:block;width:72%;height:auto;margin:auto}
+.chat{font-size:3.75cqi;white-space:nowrap;background:#e8ecf4;border:2px solid #ff9600;padding:.35rem .6rem;color:#000}
+.chat i{font-style:normal;color:#003c8c}
+.card h2{font:400 2.5rem/1 "Lilita One",sans-serif;color:#ffd36b;margin:1.1rem 0 .8rem}
+.what{flex:1;display:flex;align-items:center;justify-content:center;background:#f3e6cc;color:#2a1a10;border-radius:10px;padding:.8rem 1.1rem;font-size:1.45rem;line-height:1.28;text-wrap:balance}
+.foot{display:flex;justify-content:space-between;gap:1rem;padding:.8rem .4rem 0;font-size:1.3rem}
+
+footer{text-align:center;padding:0 20px 1.6rem;font-size:1.15rem}
+footer a{color:#f6e9d2;text-underline-offset:4px;text-decoration-thickness:1px;margin:0 .7rem;display:inline-block}
+footer a:hover{color:#ffd36b}
+footer a:focus-visible{outline:2px solid #ffd36b;outline-offset:4px}
+
+/* The cards land on the table one after the other, spinning a little. */
+@keyframes throw{from{translate:0 90vh;rotate:-70deg;scale:1.35}}
+@media (prefers-reduced-motion:reduce){.card{animation:none;transition:none}}
+@media (max-width:760px){
+  .card{height:auto;min-height:31rem}
+  .card.boos{--lean:-1.5deg}.card.hexthrow{--lean:1.5deg}
+  .stage{left:-.7rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <header>
-  <!-- The word "boos", drawn with the kernel's own letter shapes from
-       src/letters.rs: each rectangle is one dot of a 5-by-9 grid. -->
-  <svg class="wordmark" viewBox="0 0 23 7" role="img" aria-label="boos" fill="currentColor" shape-rendering="crispEdges">
+  <h1><svg class="brand" viewBox="0 0 33 7" role="img" aria-label="boosai" fill="currentColor" shape-rendering="crispEdges"><rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/><rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="0" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="0" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="0" y="6" width="4" height="1"/><rect x="7" y="2" width="3" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="10" y="5" width="1" height="1"/><rect x="7" y="6" width="3" height="1"/><rect x="13" y="2" width="3" height="1"/><rect x="12" y="3" width="1" height="1"/><rect x="16" y="3" width="1" height="1"/><rect x="12" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="12" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="13" y="6" width="3" height="1"/><rect x="19" y="2" width="4" height="1"/><rect x="18" y="3" width="1" height="1"/><rect x="19" y="4" width="3" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="18" y="6" width="4" height="1"/><rect x="25" y="2" width="3" height="1"/><rect x="28" y="3" width="1" height="1"/><rect x="25" y="4" width="4" height="1"/><rect x="24" y="5" width="1" height="1"/><rect x="28" y="5" width="1" height="1"/><rect x="25" y="6" width="4" height="1"/><rect x="31" y="0" width="1" height="1"/><rect x="30" y="2" width="2" height="1"/><rect x="31" y="3" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="30" y="6" width="3" height="1"/></svg></h1>
+  <p>Two projects. Pick a card.</p>
+</header>
+
+<main class="table">
+  <a class="card boos" href="/boos/">
+    <span class="stage">Early test</span>
+    <div class="art screen" aria-hidden="true">
+<svg class="name" viewBox="0 0 23 7" aria-hidden="true" fill="currentColor" shape-rendering="crispEdges">
     <rect x="0" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/>
     <rect x="0" y="2" width="1" height="1"/><rect x="2" y="2" width="2" height="1"/>
     <rect x="0" y="3" width="2" height="1"/><rect x="4" y="3" width="1" height="1"/>
@@ -97,70 +98,38 @@ footer{margin-top:3rem;border-top:1px solid #14406f;padding-top:1.4rem;color:#9d
     <rect x="22" y="5" width="1" height="1"/>
     <rect x="18" y="6" width="4" height="1"/>
   </svg>
-  <p class="tag">You don't install apps. You ask for one, and a model writes it.</p>
-  <p class="sub">An operating system written from nothing in Rust, for x86-64 PCs. An early test: it runs in QEMU and VirtualBox.</p>
-  <div class="buttons">
-    <a class="btn main" href="#download">Download 0.1.0</a>
-    <a class="btn" href="https://github.com/borisandreipavel-a11y/boos">Source on GitHub</a>
-  </div>
-  <p class="also">Also here: <a href="/hexthrow/">Hexthrow</a>, a VR card game.</p>
-</header>
-
-<figure class="screenfig">
-  <div class="mock" role="img" aria-label="The screen boos paints: a white sentence on dark blue, a light panel with an orange frame reading Hello from a Lua script, and a chat box along the bottom.">
-    <div class="sentence">Hello from my kernel! I draw my own letters now.</div>
-    <div class="panel">Hello from a Lua script!!!</div>
-    <div class="chat" aria-hidden="true">
-      <div class="k">Kernel: type a line and press Enter.</div>
-      <div class="p">You: Hello, World!?</div>
-      <div class="k">Kernel: I am asking the model.</div>
-      <div class="typing">_</div>
+      <div class="chat">You: I want a dice that rolls<br><i>Kernel: I am asking the model.</i></div>
     </div>
-  </div>
-</figure>
+    <h2>boos</h2>
+    <p class="what">An operating system where you ask for an app and a model writes it.</p>
+    <span class="foot"><span>Rust</span><span>QEMU, VirtualBox</span></span>
+  </a>
+  <a class="card hexthrow" href="/hexthrow/">
+    <span class="stage">In the works</span>
+    <div class="art"><img src="/front/hexthrow.webp" width="1032" height="720" alt=""></div>
+    <h2>Hexthrow</h2>
+    <p class="what">A VR card game where you throw your cards for real.</p>
+    <span class="foot"><span>Unity</span><span>Meta Quest</span></span>
+  </a>
+</main>
 
-<section id="today">
-<h2>What you can say to it today</h2>
-<div class="talk">
-  <div class="ex"><div class="you">I want a dice that rolls</div><div class="did">A small app is written, run in a sealed box, and kept for next time.</div></div>
-  <div class="ex"><div class="you">draw a table of the planets</div><div class="did">The table is drawn on the screen and kept as a document.</div></div>
-  <div class="ex"><div class="you">add a column with their moons</div><div class="did">The same table, changed.</div></div>
-  <div class="ex"><div class="you">download example.com/prices.csv and open it</div><div class="did">The file is fetched, kept on the disk and opened as a document you can change.</div></div>
-</div>
-</section>
+<footer><a href="https://github.com/borisandreipavel-a11y/boos">boos on GitHub</a> <a href="/hexthrow/privacy/">Hexthrow privacy policy</a></footer>
 
-<section id="roadmap">
-<h2>What comes next</h2>
-<div class="cols">
-  <div class="col now"><h3>NOW</h3><ul><li>Pictures in documents</li></ul></div>
-  <div class="col"><h3>NEXT</h3><ul><li>Charts</li><li>The look, changed by asking</li></ul></div>
-  <div class="col"><h3>LATER</h3><ul><li>Apps that ask once for what they may do</li><li>A real PC</li></ul></div>
-</div>
-</section>
-
-<section id="download">
-<h2>Download</h2>
-<p><strong>boos 0.1.0</strong> is an early test: a ready disk for VirtualBox and QEMU. Get it from <a href="https://github.com/borisandreipavel-a11y/boos/releases/tag/v0.1.0">the release page</a>, which says how to start it.</p>
-<p>The model needs a key of your own from OrcaRouter (<a href="https://www.orcarouter.ai/ref/ref_3f5501c7dd1f98cb4f25">the author's referral link</a>, or <a href="https://www.orcarouter.ai">orcarouter.ai</a>). Pass on the download, not a used disk: it holds your locked key.</p>
-<p>To build the newest code yourself, with Windows, Rust and QEMU:</p>
-<pre><code>git clone https://github.com/borisandreipavel-a11y/boos
-cd boos
-.\run.bat</code></pre>
-</section>
-
-<section id="hexthrow">
-<h2>Also made here: Hexthrow</h2>
-<div class="game">
-<a href="/hexthrow/"><img src="/hexthrow/hero.webp" width="2400" height="720" loading="lazy" alt="Hexthrow, the VR card game"></a>
-<p><strong>A VR card game where you throw your cards for real.</strong> How you throw a card changes what it does: flat to attack, high to slam, with a spin for a shield. In the works for Meta Quest.</p>
-<p><a href="/hexthrow/">See the game</a></p>
-</div>
-</section>
-
-<footer>
-<p>boos has never run on real hardware yet. Its <a href="https://github.com/borisandreipavel-a11y/boos#readme">README</a> has the details and the limits. MIT or Apache-2.0.</p>
-</footer>
-
-</div>
+<script>
+// A card tips towards the mouse, as if held by its middle.
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+  for (const card of document.querySelectorAll('.card')) {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 16 + 'deg');
+      card.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 12 + 'deg');
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    });
+  }
+}
+</script>
 </body>
 </html>
